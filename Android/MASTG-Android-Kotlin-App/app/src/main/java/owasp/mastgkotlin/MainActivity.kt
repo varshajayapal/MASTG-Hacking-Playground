@@ -1,6 +1,8 @@
 package owasp.mastgkotlin
 
 import android.content.SharedPreferences
+import android.provider.Settings
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.TextUtils
@@ -34,6 +36,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_main)
+        warnIfThirdPartyImeActive()
 
         val loginemail = find<EditText>(R.id.etemail)
         val loginpassword = find<EditText>(R.id.etpassword)
@@ -95,6 +98,17 @@ class MainActivity : AppCompatActivity() {
     private fun goToRegister() {
         //longToast("inside goToRegister()")
         startActivity<RegisterActivity>()
+    }
+
+    private fun warnIfThirdPartyImeActive() {
+        val currentIme = Settings.Secure.getString(
+            contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD
+        ) ?: ""
+        val systemPackages = setOf("com.android.inputmethod.latin", "com.google.android.inputmethod.latin")
+        val activePackage = currentIme.substringBefore("/")
+        if (activePackage !in systemPackages) {
+            AlertDialog.Builder(this).setTitle("Security Warning").setMessage("A third-party keyboard is active. Sensitive data may be at risk of interception.").setPositiveButton("Continue") { dialog, _ -> dialog.dismiss() }.show()
+        }
     }
 
     fun isValidEmail(target: CharSequence): Boolean {

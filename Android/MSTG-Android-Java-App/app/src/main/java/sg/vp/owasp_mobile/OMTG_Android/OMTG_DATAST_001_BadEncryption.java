@@ -10,7 +10,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 
-public class OMTG_DATAST_001_BadEncryption extends AppCompatActivity {
+public class OMTG_DATAST_001_BadEncryption extends SecureBaseActivity {
 
     EditText passwordEditText;
     Button btnVerify;
