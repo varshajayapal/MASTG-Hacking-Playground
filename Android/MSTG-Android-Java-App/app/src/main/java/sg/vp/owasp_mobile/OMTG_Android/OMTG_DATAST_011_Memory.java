@@ -10,7 +10,7 @@ import java.io.UnsupportedEncodingException;
 import java.security.GeneralSecurityException;
 import java.security.InvalidKeyException;
 
-public class OMTG_DATAST_011_Memory extends AppCompatActivity {
+public class OMTG_DATAST_011_Memory extends SecureBaseActivity {
 
     // Tag can be used for logging
     String TAG = "OMTG_DATAST_011_Memory";

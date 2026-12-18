@@ -7,7 +7,7 @@ import android.support.v7.widget.Toolbar;
 
 import static android.content.Context.MODE_WORLD_READABLE;
 
-public class OMTG_DATAST_001_SharedPreferences extends AppCompatActivity {
+public class OMTG_DATAST_001_SharedPreferences extends SecureBaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
