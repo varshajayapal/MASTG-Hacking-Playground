@@ -1,19 +1,8 @@
 name: Debug & Release
 
 on:
-  # Triggers the workflow on every pull request to master branch
-  pull_request:
-    branches:
-      - master
-  push:
-    branches:
-      - master
-    tags:
-      - v*.*.*
-    paths:
-      - 'Android/**'
-
-  # Allows you to run this workflow manually from the Actions tab
+  # Manual only in this fork: the Kotlin app's JCenter-only libraries (Anko, Fuel, SecureStorage) no longer resolve,
+  # so running on every push and pull request would fail. Appknox builds use build.yaml (MSTG Java app).
   workflow_dispatch:
 
 jobs:
